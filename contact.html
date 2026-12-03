@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ — 当たるAI占い〜その時あなたは何を思う〜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="app-name">当たるAI占い〜その時あなたは何を思う〜</div>
+    <h1>お問い合わせ</h1>
+  </header>
+
+  <section>
+    <h2>はじめにお読みください</h2>
+    <ul>
+      <li>お返事は、入力していただいたメールアドレスにお送りします。</li>
+      <li>お返事までに、数日かかる場合があります。</li>
+      <li><strong>病気のこと、ほかの人の個人の情報、クレジットカードの番号などは、書かないでください。</strong></li>
+      <li>料金の返金は、Apple の決まりによります。運営者が直接、返金の手続きをすることはできません。返金のご希望は、Apple の窓口でお手続きください。</li>
+      <li>このアプリは、18歳以上の方向けです。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>お問い合わせフォーム</h2>
+
+    <!-- 受け口の住所（ENDPOINT）が空のあいだは、フォームの代わりにこれを出す -->
+    <div class="card" id="notReady" hidden>
+      <p>お問い合わせフォームは、準備中です。</p>
+    </div>
+
+    <noscript>
+      <div class="card">
+        <p>このフォームを使うには、ブラウザの JavaScript を有効にしてください。</p>
+      </div>
+    </noscript>
+
+    <form class="form" id="contactForm" novalidate hidden>
+
+      <div class="field">
+        <label for="f-nickname">呼び名</label>
+        <input type="text" id="f-nickname" name="nickname" maxlength="40" autocomplete="nickname">
+        <span class="hint">お返事のときにお呼びする名前です。本名でなくてかまいません（40字まで）。</span>
+      </div>
+
+      <div class="field">
+        <label for="f-email">返信先のメールアドレス <span class="req">必須</span></label>
+        <input type="email" id="f-email" name="email" required maxlength="200" autocomplete="email" inputmode="email" placeholder="（例）お使いのメールアドレス">
+        <span class="hint">こちらにお返事します。お間違いのないよう、ご確認ください。</span>
+      </div>
+
+      <div class="field">
+        <label for="f-type">お問い合わせの種類 <span class="req">必須</span></label>
+        <select id="f-type" name="type" required>
+          <option value="">選んでください</option>
+          <option>アプリの使い方</option>
+          <option>うまく動かない</option>
+          <option>料金・解約について</option>
+          <option>データの削除について</option>
+          <option>そのほか</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="f-device">お使いの機種と iOS の版</label>
+        <input type="text" id="f-device" name="device" maxlength="80" placeholder="（例）iPhone 15、iOS 26">
+        <span class="hint">iPhone の「設定」→「一般」→「情報」で確かめられます（80字まで）。</span>
+      </div>
+
+      <div class="field">
+        <label for="f-appversion">アプリの版</label>
+        <input type="text" id="f-appversion" name="appVersion" maxlength="20">
+        <span class="hint">アプリの「設定」の「アプリバージョン」で確かめられます（20字まで）。</span>
+      </div>
+
+      <div class="field">
+        <label for="f-message">お問い合わせの内容 <span class="req">必須</span></label>
+        <textarea id="f-message" name="message" required maxlength="2000" rows="8"
+          placeholder="うまく動かないときは、どの画面で、何をしたら、どうなったかを書いていただけると助かります。"></textarea>
+        <span class="hint">2,000字まで。<strong>病気のこと、ほかの人の個人の情報、カードの番号などは、書かないでください。</strong></span>
+      </div>
+
+      <!-- 自動の送信よけ。人には見えず、埋まっていれば受け口で捨てられる -->
+      <div class="trap" aria-hidden="true">
+        <label for="f-website">この欄は入力しないでください</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="f-consent" name="consent" required>
+        <label for="f-consent"><a href="privacy.html">プライバシーポリシー</a>を読んで、送信します。</label>
+      </div>
+
+      <div class="actions">
+        <button class="submit" id="submitBtn" type="submit">送信する</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+
+    </form>
+
+    <div class="card done" id="done" hidden>
+      <p><strong>送信しました。ありがとうございます。</strong></p>
+      <p>内容を確かめて、入力していただいたメールアドレスにお返事します。数日かかる場合があります。</p>
+      <p>しばらくたってもお返事が届かないときは、迷惑メールのフォルダに入っていないか、ご確認ください。</p>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <a href="index.html">← 法的情報トップ</a>
+    <a href="terms.html">利用規約</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="tokushoho.html">特定商取引法</a>
+  </nav>
+  <footer><p>© 2026 Takahashiゲームズ — 当たるAI占い〜その時あなたは何を思う〜</p></footer>
+</div>
+
+<script>
+  // Cloudflare Pages から専用 Worker へ取り次ぐ受け口。
+  var ENDPOINT = "https://aifortune-contact.pages.dev/";
+  // Worker の SOURCE_TAG と合わせる（秘密情報ではない）。
+  var SOURCE = 'aifortune-contact-v1';
+
+  (function () {
+    var form     = document.getElementById('contactForm');
+    var notReady = document.getElementById('notReady');
+    var btn      = document.getElementById('submitBtn');
+    var status   = document.getElementById('status');
+    var done     = document.getElementById('done');
+
+    var FAIL_TEXT = '送信できませんでした。少し時間をおいて、もう一度お試しください。';
+
+    /* 住所が入っていなければ、準備中と出して終わる（送信の仕組みもつけない） */
+    if (!ENDPOINT) {
+      notReady.hidden = false;
+      return;
+    }
+    form.hidden = false;
+
+    function say(text, cls) {
+      status.className = 'status' + (cls ? ' ' + cls : '');
+      status.textContent = text;
+    }
+
+    function firstInvalid() {
+      var els = form.querySelectorAll('input, select, textarea');
+      for (var i = 0; i < els.length; i++) {
+        if (!els[i].checkValidity()) return els[i];
+      }
+      return null;
+    }
+
+    function send(payload) {
+      return fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('send failed');
+        return res.json();
+      });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!ENDPOINT) return;
+
+      var bad = firstInvalid();
+      if (bad) {
+        say(bad.id === 'f-consent'
+          ? 'プライバシーポリシーを読んだら、チェックを入れてください。'
+          : '入力されていない項目か、形のちがう項目があります。', 'err');
+        bad.focus();
+        if (bad.reportValidity) bad.reportValidity();
+        return;
+      }
+
+      var data = new FormData(form);
+      function val(name) { return (data.get(name) || '').toString().trim(); }
+      var payload = {
+        source:     SOURCE,
+        nickname:   val('nickname'),
+        email:      val('email'),
+        type:       val('type'),
+        device:     val('device'),
+        appVersion: val('appVersion'),
+        message:    val('message'),
+        website:    (data.get('website') || '').toString()
+      };
+
+      btn.disabled = true;
+      say('送信しています…');
+
+      send(payload).then(function (res) {
+        if (res && res.ok) {
+          form.hidden = true;
+          done.hidden = false;
+          done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          btn.disabled = false;
+          say((res && res.error) || FAIL_TEXT, 'err');
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        say(FAIL_TEXT, 'err');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
